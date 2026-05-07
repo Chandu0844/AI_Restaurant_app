@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — Savoria{% endblock %}
+
+{% block nav_links %}
+<a href="{% url 'menu' %}">Menu</a>
+<a href="{% url 'favorites' %}">❤️ Favourites</a>
+<a href="{% url 'view_cart' %}">🛒 Cart</a>
+<a href="{% url 'logout' %}" class="logout-btn">Sign Out</a>
+{% endblock %}
+
+{% block content %}
+<style>
+    .welcome-strip {
+        background: linear-gradient(135deg, var(--charcoal) 0%, #3a3a3c 100%);
+        border-radius: var(--radius-lg);
+        padding: 32px 36px;
+        color: white;
+        margin-bottom: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .welcome-strip::after {
+        content: '🍽️';
+        font-size: 6rem;
+        position: absolute;
+        right: 36px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.08;
+    }
+
+    .welcome-strip h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 6px;
+    }
+
+    .welcome-strip p {
+        color: rgba(255,255,255,0.6);
+        font-size: 0.9rem;
+    }
+
+    .welcome-strip .actions { display: flex; gap: 10px; flex-shrink: 0; }
+
+    .btn-white {
+        background: white;
+        color: var(--charcoal);
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-white:hover { background: var(--cream); transform: translateY(-1px); }
+
+    .btn-outline-white {
+        background: transparent;
+        color: white;
+        border: 1.5px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+
+    /* Recommendation cards */
+    .rec-card {
+        background: var(--warm-white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.2s, box-shadow 0.2s;
+        position: relative;
+    }
+
+    .rec-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+    .rec-tag {
+        position: absolute;
+        top: -8px;
+        left: 14px;
+        background: var(--accent);
+        color: white;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 4px;
+    }
+
+    .rec-emoji { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+    .rec-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--charcoal);
+        margin-bottom: 5px;
+        line-height: 1.3;
+    }
+
+    .rec-desc {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-bottom: 14px;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .rec-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    /* Orders list */
+    .order-row {
+        background: var(--warm-white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 10px;
+        transition: box-shadow 0.2s;
+    }
+
+    .order-row:hover { box-shadow: var(--shadow-md); }
+
+    .order-num {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--charcoal);
+        min-width: 90px;
+    }
+
+    .order-meta { flex: 1; }
+
+    .order-meta span {
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+    }
+
+    .order-amount {
+        font-weight: 700;
+        color: var(--charcoal);
+        font-size: 0.95rem;
+    }
+
+    .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        margin-top: 36px;
+    }
+
+    .section-head h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--charcoal);
+    }
+
+    .section-head a {
+        font-size: 0.85rem;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+    }
+</style>
+
+<div class="welcome-strip">
+    <div>
+        <h2>Hey, {{ request.user.username }} 👋</h2>
+        <p>Here's what we've picked out for you today</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'menu' %}" class="btn btn-white">Browse Menu</a>
+        <a href="{% url 'view_cart' %}" class="btn btn-outline-white">🛒 My Cart</a>
+    </div>
+</div>
+
+<!-- AI Recommendations -->
+<div class="section-head">
+    <h3>🤖 Recommended for You</h3>
+    <a href="{% url 'menu' %}">See full menu →</a>
+</div>
+
+<div class="grid-3">
+    {% for item in recommended_items %}
+    <div class="rec-card">
+        <span class="rec-tag">AI Pick</span>
+        <span class="rec-emoji">🍲</span>
+        <div class="rec-name">{{ item.name }}</div>
+        <div class="rec-desc">{{ item.description|default:"Freshly made with quality ingredients." }}</div>
+        <div class="rec-footer">
+            <span class="price">₹{{ item.price }}</span>
+            <a href="{% url 'add_to_cart' item.id %}" class="btn btn-primary" style="padding:7px 14px; font-size:0.82rem;">+ Add</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state" style="grid-column:1/-1; padding: 30px 0;">
+        <div class="icon">🤖</div>
+        <p>Place your first order and we'll tailor recommendations just for you.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Recent Orders -->
+<div class="section-head">
+    <h3>📦 Recent Orders</h3>
+</div>
+
+{% for o in orders %}
+<div class="order-row">
+    <div class="order-num">Order #{{ o.id }}</div>
+    <div class="order-meta">
+        <span>{{ o.restaurant.name }}</span>
+    </div>
+    <div class="order-amount">₹{{ o.total_amount }}</div>
+    <span class="badge
+        {% if o.status == 'PENDING' %}badge-pending
+        {% elif o.status == 'CONFIRMED' %}badge-confirmed
+        {% else %}badge-delivered{% endif %}">
+        {% if o.status == 'PENDING' %}⏳{% elif o.status == 'CONFIRMED' %}✔️{% else %}✅{% endif %}
+        {{ o.status|title }}
+    </span>
+</div>
+{% empty %}
+<div class="empty-state">
+    <div class="icon">📭</div>
+    <p>No orders yet. <a href="{% url 'menu' %}" style="color:var(--accent);font-weight:600;">Start ordering!</a></p>
+</div>
+{% endfor %}
+{% endblock %}

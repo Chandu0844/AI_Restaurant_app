@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+{% block title %}Savoria — AI-Powered Food Ordering{% endblock %}
+
+{% block nav_links %}
+<a href="{% url 'login' %}">Sign In</a>
+<a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
+{% endblock %}
+
+{% block content %}
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        min-height: calc(100vh - 200px);
+        padding: 60px 0 40px;
+    }
+
+    .hero-left { max-width: 500px; }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--accent-light);
+        color: var(--accent);
+        border: 1px solid rgba(200,75,49,0.2);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+    }
+
+    .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3.4rem;
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+        color: var(--charcoal);
+        margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+    }
+
+    .hero p {
+        color: var(--text-secondary);
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: 36px;
+        max-width: 400px;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero-cta .btn {
+        padding: 12px 28px;
+        font-size: 0.95rem;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 36px;
+        margin-top: 52px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+    }
+
+    .stat-item {}
+    .stat-item .num {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--charcoal);
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .stat-item .lbl {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    /* Right column — visual card */
+    .hero-visual {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: relative;
+    }
+
+    .feature-card {
+        background: var(--warm-white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 22px 24px;
+        box-shadow: var(--shadow-md);
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        transition: transform 0.25s, box-shadow 0.25s;
+        animation: slideUp 0.6s ease both;
+    }
+
+    .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .feature-card:nth-child(2) { animation-delay: 0.1s; margin-left: 32px; }
+    .feature-card:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feature-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    .feature-icon.orange { background: var(--accent-light); }
+    .feature-icon.green { background: var(--green-light); }
+    .feature-icon.gold { background: #FFF8E1; }
+
+    .feature-body h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--charcoal);
+        margin-bottom: 4px;
+    }
+
+    .feature-body p {
+        font-size: 0.83rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+        .hero { grid-template-columns: 1fr; gap: 40px; min-height: auto; padding: 40px 0; }
+        .hero h1 { font-size: 2.4rem; }
+        .hero-visual { display: none; }
+    }
+</style>
+
+<div class="hero">
+    <div class="hero-left">
+        <div class="hero-badge">✦ AI-Powered Ordering</div>
+        <h1>Food that knows<br>what you <em>crave</em></h1>
+        <p>Smart recommendations, seamless ordering, and a curated menu — built around your taste, every time you visit.</p>
+
+        <div class="hero-cta">
+            <a href="{% url 'register' %}" class="btn btn-primary">Start Ordering →</a>
+            <a href="{% url 'login' %}" class="btn btn-secondary">I have an account</a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="num">200+</div>
+                <div class="lbl">Menu Items</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">15 min</div>
+                <div class="lbl">Avg. Delivery</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">4.9★</div>
+                <div class="lbl">Avg. Rating</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="feature-card">
+            <div class="feature-icon orange">🤖</div>
+            <div class="feature-body">
+                <h4>Smart Recommendations</h4>
+                <p>Our AI learns your ordering patterns and suggests what you'll love next.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon green">🛒</div>
+            <div class="feature-body">
+                <h4>Effortless Cart & Checkout</h4>
+                <p>Add items, review your cart, and place an order in under 60 seconds.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon gold">❤️</div>
+            <div class="feature-body">
+                <h4>Favourites & Order History</h4>
+                <p>Save your go-to dishes and re-order them with a single tap.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

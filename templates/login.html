@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block title %}Sign In — Savoria{% endblock %}
+
+{% block nav_links %}
+<a href="/">Home</a>
+<a href="{% url 'register' %}" class="btn btn-secondary">Create Account</a>
+{% endblock %}
+
+{% block content %}
+<style>
+    .auth-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 160px);
+    }
+
+    .auth-box {
+        background: var(--warm-white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        padding: 44px 44px 40px;
+        width: 100%;
+        max-width: 420px;
+        animation: fadeUp 0.4s ease both;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .auth-header { margin-bottom: 32px; }
+
+    .auth-header .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--charcoal);
+        margin-bottom: 20px;
+        display: block;
+        text-decoration: none;
+    }
+
+    .auth-header .logo span { color: var(--accent); }
+
+    .auth-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: var(--charcoal);
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+    }
+
+    .auth-header p {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 7px;
+        letter-spacing: 0.01em;
+    }
+
+    .form-submit {
+        margin-top: 24px;
+    }
+
+    .form-submit button {
+        width: 100%;
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    .auth-footer {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+    }
+
+    .auth-footer a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .auth-footer a:hover { text-decoration: underline; }
+
+    .divider-text {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .divider-text::before,
+    .divider-text::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+    }
+</style>
+
+<div class="auth-wrap">
+    <div class="auth-box">
+        <div class="auth-header">
+            <a href="/" class="logo">Sav<span>oria</span></a>
+            <h2>Welcome back</h2>
+            <p>Sign in to your account to continue</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            {% if error %}
+            <div class="alert-error">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <div class="form-submit">
+                <button type="submit" class="btn btn-primary">Sign In →</button>
+            </div>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="{% url 'register' %}">Register here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
